@@ -56,6 +56,8 @@ header > .intro{display:contents}
 header > .intro > *{grid-column:1}
 header .bio{grid-row:2}
 header .photo{grid-column:2;grid-row:2}
+/* emails sit under the photo */
+header .emails{grid-column:2;grid-row:3/span 2;align-self:start;flex-direction:column;gap:8px;margin:14px 0 0}
 header .bio,.research-text{text-align:justify;hyphens:auto}
 header h1{font-size:2rem;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
 header p{margin:0 0 14px}
@@ -77,17 +79,11 @@ header .bio a{color:var(--fg);font-weight:600}
 /* emails: scrambled until you hover / tap, then they decode */
 .emails{font-size:1.05rem;font-weight:500;margin:0 0 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.01em;
-  cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;
-  padding:3px 10px;border:1px dashed var(--line);border-radius:999px;transition:color .3s,border-color .3s}
-.mail:hover{border-color:var(--muted)}
+  cursor:pointer;color:var(--accent);display:inline-flex;align-items:center;
+  padding:3px 10px;border:1px dashed var(--muted);border-radius:999px;transition:color .3s,border-color .3s}
+.mail:hover{border-color:var(--fg)}
 .mail.done{color:var(--conf);border-style:solid;border-color:var(--conf);cursor:auto}
 .dark .mail.done{color:var(--accent);border-color:var(--accent)}
-/* one shared "locked envelope" icon for both addresses */
-.mail-ico{position:relative;font-size:1.6rem;line-height:1;display:inline-block}
-.mail-ico::after{content:"\1F512";position:absolute;right:-5px;bottom:-3px;font-size:.75rem}
-.emails.open .mail-ico{animation:pop .5s ease}
-.emails.open .mail-ico::after{content:"\1F513"}
-@keyframes pop{0%{transform:scale(.6) rotate(-15deg)}70%{transform:scale(1.2) rotate(6deg)}100%{transform:none}}
 .mail a{color:inherit}
 .social{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .social a{background:none;display:grid;place-items:center;width:44px;height:44px;
@@ -166,7 +162,8 @@ header{animation:rise .8s ease both}
   .wrap{padding-top:44px}
   header{grid-template-columns:1fr;row-gap:0}
   header .bio,header .photo{grid-row:auto}
-  header .photo{grid-column:1;order:-1;width:130px;margin:0 auto 20px;border-radius:50%}
+  header .photo{grid-column:1;order:-2;width:130px;margin:0 auto 14px;border-radius:50%}
+  header .emails{grid-column:1;grid-row:auto;order:-1;flex-direction:row;margin:0 0 20px}
   header h1{text-align:center}
   .social{justify-content:center}
   .emails{justify-content:center}
@@ -208,7 +205,6 @@ header{animation:rise .8s ease both}
       </p>
       <div class="seeking-wrap"><span class="seeking">Seeking Full-time roles starting January</span></div>
       <p class="emails">
-        <span class="mail-ico" aria-hidden="true">&#x1F4E7;</span>
         <span class="mail" data-u="knayirp" data-d="ude.fcu" tabindex="0" role="button" title="Hover or tap to decode" aria-label="Reveal UCF email"></span>
         <span class="mail" data-u="3591pp" data-d="ude.uyn" tabindex="0" role="button" title="Hover or tap to decode" aria-label="Reveal NYU email"></span>
       </p>
